@@ -32,6 +32,8 @@ SITE = "https://irlgames.github.io/"
 # Lux Cor under the same names, and Discord / X keep the old picture per image URL): bump OG_V whenever a share image changes
 OG_V = "20261115b"
 
+SALE_KEYS = ("nn", "dmh") if SALE else ()   # (owner 2026-11-21: "Its not on the Store page" - the sale on the Store page itself and the games' buy boxes)
+SALE_TAG = '<span style="display:inline-block;background:#941D16;color:#fff;font-weight:700;font-size:.8em;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border:1px solid #BE9B58;border-radius:3px">On sale on itch.io</span>'
 SALE_BAND = (f'<div class="sale" role="note" style="background:#941D16;color:#fff;text-align:center;padding:9px 16px;font-weight:600;'
              f'letter-spacing:.02em;border-bottom:1px solid #BE9B58">{SALE}</div>\n'
              '<style>.sale a{color:#E8D08A;text-decoration:underline;text-underline-offset:2px}.sale a:hover{color:#fff}</style>\n') if SALE else ""
@@ -156,7 +158,8 @@ def play_badge(g, h=58):   # Google's official "Get it on Google Play" badge, un
     return f'<a class="play" href="{g["play"]}" rel="noopener"><img src="assets/img/google-play-badge.png" alt="Get it on Google Play" height="{h}" width="{round(h * 646 / 250)}"></a>'
 
 def buy(g):   # the buy box: Google Play, itch.io and/or downloads for a released game, "coming soon" for the rest
-    itch = f'<a class="btn" href="{g["itch"]}" rel="noopener">itch.io</a>' if g.get("itch") else ""   # (owner 2026-11-13: the games' itch.io pages)
+    itch = f'<a class="btn" href="{g["itch"]}" rel="noopener">itch.io</a>' if g.get("itch") else ""
+    if g.get("itch") and any(GAMES[k] is g for k in SALE_KEYS): itch += SALE_TAG   # (owner 2026-11-13: the games' itch.io pages)
     if g.get("play") and not g.get("downloads"):
         return f'<div class="buy"><div><h2>{g["title"]}</h2><p>{g["buy"]}</p></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">{play_badge(g)}{itch}</div></div>'
     if g.get("downloads"):
@@ -191,6 +194,14 @@ def game_page(key):
 </main>"""
     page(g["file"], f"{g['title']} · Lux Cor Games", f"{g['blurb']} {g['short']} " + ("Free on Windows, Linux and Android." if g.get("downloads") else "On Google Play now, coming to Steam." if g.get("play") else g.get("desc", "Coming to Steam and Google Play.")), body, key, f"og_{key}.jpg")
 
+def sale_section():   # the sale on the Store page: the games' capsules straight to their itch.io pages (gone when SALE = "")
+    if not SALE_KEYS: return ""
+    caps = "".join(f'<a class="cap" href="{GAMES[k]["itch"]}" rel="noopener"><img src="assets/img/{k}_capsule.webp" alt="{GAMES[k]["title"]}"><div class="ct">{GAMES[k]["title"]}<span>On sale on itch.io</span></div></a>' for k in SALE_KEYS)
+    return (f'<section class="section" id="sale"><p class="h-label" style="color:#E05A4A">Black Friday sale</p>'
+            f'<div style="border:1px solid #941D16;background:linear-gradient(180deg,rgba(148,29,22,.28),rgba(148,29,22,.08));padding:16px;border-radius:4px">'
+            f'<p style="margin:0 0 12px;font-weight:600">Neon Noon and Neon Noon: Dead Man\'s Hand are on sale now on itch.io. {SALE_TAG}</p>'
+            f'<div class="caps" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">{caps}</div></div></section>\n')
+
 def home():
     slides = ""
     for key, g in GAMES.items():
@@ -202,14 +213,14 @@ def home():
     # the hero is Steel Chariot (owner 2026-11-08: "Make steel chariot the main focus or featured"): its banner, linked to its page
     body = f"""<a class="hero" href="steel-chariot.html" aria-label="Brimstone &amp; Buckshot: Steel Chariot - coming soon to Steam"><img src="assets/img/bb_hero.webp" alt="Brimstone &amp; Buckshot: Steel Chariot - coming soon to Steam" width="1920" height="560"></a>
 <main class="wrap">
-<section class="section"><p class="h-label">Featured</p>
+{sale_section()}<section class="section"><p class="h-label">Featured</p>
 <div id="feat" style="position:relative"><button class="arrow l" type="button" aria-label="Previous">&#8249;</button>{slides}<button class="arrow r" type="button" aria-label="Next">&#8250;</button></div>
 <div class="dots" id="featDots"></div></section>
 <section class="section"><p class="h-label">Our games &amp; projects</p><div class="caps">
 <a class="cap" href="steel-chariot.html"><img src="assets/img/bb_capsule.webp" alt="Brimstone &amp; Buckshot: Steel Chariot"><div class="ct">Brimstone &amp; Buckshot: Steel Chariot<span>Coming soon</span></div></a>
-<a class="cap" href="neon-noon.html"><img src="assets/img/nn_capsule.webp" alt="Neon Noon"><div class="ct">Neon Noon<span>On Google Play</span></div></a>
+<a class="cap" href="neon-noon.html"><img src="assets/img/nn_capsule.webp" alt="Neon Noon"><div class="ct">Neon Noon<span>{"On sale on itch.io" if "nn" in SALE_KEYS else "On Google Play"}</span></div></a>
 <a class="cap" href="no-people-no-stories.html"><img src="assets/img/npns_capsule.webp" alt="No People, No Stories"><div class="ct">No People, No Stories<span>Free</span></div></a>
-<a class="cap" href="dead-mans-hand.html"><img src="assets/img/dmh_capsule.webp" alt="Neon Noon: Dead Man's Hand"><div class="ct">Neon Noon: Dead Man's Hand<span>On Google Play</span></div></a>
+<a class="cap" href="dead-mans-hand.html"><img src="assets/img/dmh_capsule.webp" alt="Neon Noon: Dead Man's Hand"><div class="ct">Neon Noon: Dead Man's Hand<span>{"On sale on itch.io" if "dmh" in SALE_KEYS else "On Google Play"}</span></div></a>
 <a class="cap" href="#vtube-live"><div class="vt"><img src="assets/img/vtubelive_icon.webp" alt="Vtube Live"></div><div class="ct">Vtube Live<span>In development</span></div></a>
 </div></section>
 <section class="section" id="vtube-live"><p class="h-label">Coming soon</p><div class="vtube"><img src="assets/img/vtubelive_icon.webp" alt="Vtube Live icon">
