@@ -8,7 +8,9 @@ MERCH = "https://luxcorgames-shop.fourthwall.com/"   # (owner 2026-11-13: "updat
 ITCH = "https://lux-cor-games.itch.io/"   # (owner 2026-11-13: the studio's itch.io page)
 # a notice band under the menu on every page (owner 2026-11-20: "put a notice on the website about there being a sale on itch.io for
 # neon noon and nn:dmh"). SALE = "" takes it off.
-SALE = ('Black Friday sale on itch.io: <a href="https://lux-cor-games.itch.io/neon-noon" rel="noopener">Neon Noon</a> and '
+# (owner 2026-11-29: "the website's itch.io sale banner needs to include Steel Chariot" - its Early Access launch)
+SALE = ('Black Friday sale on itch.io: <a href="https://lux-cor-games.itch.io/brimstone-and-buckshot-steel-chariot" rel="noopener">Steel Chariot</a> (Early Access), '
+        '<a href="https://lux-cor-games.itch.io/neon-noon" rel="noopener">Neon Noon</a> and '
         '<a href="https://lux-cor-games.itch.io/neon-noon-dead-mans-hand" rel="noopener">Neon Noon: Dead Man\'s Hand</a> are on sale now.')
 X_URL, X_HANDLE = "https://x.com/LuxCorMedia", "@LuxCorMedia"   # (owner 2026-11-10: "the New X.com is @LuxCorMedia"; was @IRLGamesNow)
 YT_URL = "https://www.youtube.com/@LuxCorGames"   # (owner 2026-11-10: "youtube is @LuxCorGames"; was @IRLGamesNow)
@@ -32,7 +34,7 @@ SITE = "https://irlgames.github.io/"
 # Lux Cor under the same names, and Discord / X keep the old picture per image URL): bump OG_V whenever a share image changes
 OG_V = "20261129b"
 
-SALE_KEYS = ("nn", "dmh") if SALE else ()   # (owner 2026-11-21: "Its not on the Store page" - the sale on the Store page itself and the games' buy boxes)
+SALE_KEYS = ("bb", "nn", "dmh") if SALE else ()   # (owner 2026-11-21: "Its not on the Store page" - the sale on the Store page itself and the games' buy boxes)
 SALE_TAG = '<span style="display:inline-block;background:#941D16;color:#fff;font-weight:700;font-size:.8em;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border:1px solid #BE9B58;border-radius:3px">On sale on itch.io</span>'
 SALE_BAND = (f'<div class="sale" role="note" style="background:#941D16;color:#fff;text-align:center;padding:9px 16px;font-weight:600;'
              f'letter-spacing:.02em;border-bottom:1px solid #BE9B58">{SALE}</div>\n'
@@ -201,7 +203,7 @@ def sale_section():   # the sale on the Store page: the games' capsules straight
     caps = "".join(f'<a class="cap" href="{GAMES[k]["itch"]}" rel="noopener"><img src="assets/img/{k}_capsule.webp" alt="{GAMES[k]["title"]}"><div class="ct">{GAMES[k]["title"]}<span>On sale on itch.io</span></div></a>' for k in SALE_KEYS)
     return (f'<section class="section" id="sale"><p class="h-label" style="color:#E05A4A">Black Friday sale</p>'
             f'<div style="border:1px solid #941D16;background:linear-gradient(180deg,rgba(148,29,22,.28),rgba(148,29,22,.08));padding:16px;border-radius:4px">'
-            f'<p style="margin:0 0 12px;font-weight:600">Neon Noon and Neon Noon: Dead Man\'s Hand are on sale now on itch.io. {SALE_TAG}</p>'
+            f'<p style="margin:0 0 12px;font-weight:600">Steel Chariot (Early Access), Neon Noon and Neon Noon: Dead Man\'s Hand are on sale now on itch.io. {SALE_TAG}</p>'
             f'<div class="caps" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">{caps}</div></div></section>\n')
 
 def home():
@@ -219,7 +221,7 @@ def home():
 <div id="feat" style="position:relative"><button class="arrow l" type="button" aria-label="Previous">&#8249;</button>{slides}<button class="arrow r" type="button" aria-label="Next">&#8250;</button></div>
 <div class="dots" id="featDots"></div></section>
 <section class="section"><p class="h-label">Our games &amp; projects</p><div class="caps">
-<a class="cap" href="steel-chariot.html"><img src="assets/img/bb_capsule.webp" alt="Brimstone &amp; Buckshot: Steel Chariot"><div class="ct">Brimstone &amp; Buckshot: Steel Chariot<span>Early Access on itch.io</span></div></a>
+<a class="cap" href="steel-chariot.html"><img src="assets/img/bb_capsule.webp" alt="Brimstone &amp; Buckshot: Steel Chariot"><div class="ct">Brimstone &amp; Buckshot: Steel Chariot<span>{"Early Access · on sale" if "bb" in SALE_KEYS else "Early Access on itch.io"}</span></div></a>
 <a class="cap" href="neon-noon.html"><img src="assets/img/nn_capsule.webp" alt="Neon Noon"><div class="ct">Neon Noon<span>{"On sale on itch.io" if "nn" in SALE_KEYS else "On Google Play"}</span></div></a>
 <a class="cap" href="no-people-no-stories.html"><img src="assets/img/npns_capsule.webp" alt="No People, No Stories"><div class="ct">No People, No Stories<span>Free</span></div></a>
 <a class="cap" href="dead-mans-hand.html"><img src="assets/img/dmh_capsule.webp" alt="Neon Noon: Dead Man's Hand"><div class="ct">Neon Noon: Dead Man's Hand<span>{"On sale on itch.io" if "dmh" in SALE_KEYS else "On Google Play"}</span></div></a>
