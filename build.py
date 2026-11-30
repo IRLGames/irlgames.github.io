@@ -30,7 +30,7 @@ SITE = "https://irlgames.github.io/"
 
 # share-card cache buster (owner 2026-11-15: "teh embed for Discord and stuff still say IRL games" - the og images were redrawn for
 # Lux Cor under the same names, and Discord / X keep the old picture per image URL): bump OG_V whenever a share image changes
-OG_V = "20261115b"
+OG_V = "20261129"
 
 SALE_KEYS = ("nn", "dmh") if SALE else ()   # (owner 2026-11-21: "Its not on the Store page" - the sale on the Store page itself and the games' buy boxes)
 SALE_TAG = '<span style="display:inline-block;background:#941D16;color:#fff;font-weight:700;font-size:.8em;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border:1px solid #BE9B58;border-radius:3px">On sale on itch.io</span>'
@@ -91,20 +91,24 @@ BB_SHOTS = [("01_title", "Title screen"), ("02_holy", "Holy Fire on the highway 
 REL = "https://github.com/IRLGames/irlgames.github.io/releases/download/no-people-no-stories-v1.0.9/"   # the free game's downloads (a GitHub release on this repo)
 
 GAMES = {
-    # Brimstone & Buckshot: Steel Chariot (owner 2026-11-08: "the web page updated with 'Coming soon' ... advertize 5 levels at least")
+    # Brimstone & Buckshot: Steel Chariot (owner 2026-11-08: "the web page updated with 'Coming soon' ... advertize 5 levels at least";
+    # 2026-11-29: "the steel chariot page and all the things changed to released/early access" - 0.2.0 Early Access on itch.io, Steam dropped for now)
     "bb": dict(file="steel-chariot.html", title="Brimstone & Buckshot: Steel Chariot", short="Weld a cross to the plow, fill the tank with Holy Fire, and drive through the damned.",
                blurb="Zombie-smashing car combat.",
                tags=["Action", "Driving", "Zombies", "Vehicular Combat", "Arcade", "Customization", "Gore", "Singleplayer"],
                shots=BB_SHOTS,
-               about=["The dead walk the roads, and the roads are all that's left. You've got a car, a cross welded to the plow and a tank of Holy Fire.",
-                      "Build your chariot in the scrapyard: four cars to make your own, with paint and flames, painted marks, armour plate or a welded cage, a supercharger and a gun on the roof. Then take it out and smash through the damned at a hundred miles an hour.",
-                      "Highways, coast roads and country back roads at dusk, at night and at dawn, with fuel tankers to blow, police roadblocks to break and ramps to jump. At least five roads at launch, and more after.",
-                      "Crank the radio: an original metal soundtrack rides along with you, punk metal to heavy metal, and you can flip stations on the fly. More songs are on the way. And when you start the game, an Orthodox chant, Steel Chariot, is waiting on the title screen. Hear every song, and a few extras, on <a href=\"https://www.youtube.com/@LuxCorGames\" rel=\"noopener\">our YouTube channel</a>."],
-               features=["5+ roads at launch: highway, coast, country and more", "Four cars to build: the Interceptor, the Monster Truck, the Synaxis and the Bug",
+               about=["The dead have risen and the world fell in a season. The Lavras, the fortified monasteries, still stand. You drive for the Order of Elijah, carrying what's left between them.",
+                      "Build your chariot in the garage: nine vehicles from the Bug to the TankDozer, with paint and flames, painted marks, armour plate or a welded cage, a supercharger and a gun on the roof. Then take it out and smash through the damned at a hundred miles an hour.",
+                      "Seven roads at dusk, at night and at dawn: the dead Highway, the neon strip, the country back roads, the cliffs over the sea, the ice road north, the graveyard road where vampires rise, and the Brimstone Mile, a burning road that gives way behind you. Fuel tankers to blow, police roadblocks to break, ramps to jump, and a demon waiting in the road.",
+                      "Crank the radio: an original metal soundtrack rides along with you, punk metal to heavy metal, and you can flip stations on the fly. And when you start the game, an animated, narrated opening sets the scene, with an Orthodox chant, Steel Chariot, waiting on the title screen. Hear every song, and a few extras, on <a href=\"https://www.youtube.com/@LuxCorGames\" rel=\"noopener\">our YouTube channel</a>.",
+                      "Steel Chariot is in Early Access: playable start to finish and still growing. Tell us what you think on its itch.io page."],
+               features=["7 roads: highway, neon strip, country, cliffs, ice road, graveyard and the Brimstone Mile", "9 vehicles to build, from the Bug to the TankDozer",
                          "Paint, flames, marks, armour, cages, superchargers", "Roof guns: twin buckshot, stake launcher, rockets, a .50 cal heavy machine gun",
-                         "Holy Fire: blue flame from the cross on your plow", "Nitro, ramps, smash combos", "An original metal soundtrack on the in-car radio, with more songs on the way", "Controller support, on Windows, Linux and SteamOS"],
-               release="Coming soon", platforms="Windows · Linux · SteamOS (Steam)", badge="Coming soon",
-               buy="Coming soon to Steam (Windows, Linux, SteamOS).", desc="Coming soon to Steam for Windows, Linux and SteamOS."),
+                         "Holy Fire: blue flame from the cross on your plow", "Vampires, a demon, and a road that falls away behind you", "Combat, Time Trial and Survival, 45 achievements",
+                         "An original metal soundtrack on the in-car radio", "Controller support, on Windows, Linux and Steam Deck"],
+               release="November 29, 2026 (Early Access)", platforms="Windows · Linux · SteamOS / Steam Deck", badge="Early Access",
+               itch="https://lux-cor-games.itch.io/brimstone-and-buckshot-steel-chariot",
+               buy="Early Access, out now on itch.io for Windows, Linux and SteamOS / Steam Deck.", desc="Early Access, out now on itch.io for Windows, Linux and Steam Deck."),
     "nn": dict(file="neon-noon.html", title="Neon Noon", short="Six hours. Not one man in town will stand with him.",
                blurb="A cyberpunk High Noon visual novel.",
                tags=["Visual Novel", "Cyberpunk", "Western", "Story Rich", "Choices Matter", "Multiple Endings", "Poker", "Noir", "Mature"],
@@ -165,6 +169,8 @@ def buy(g):   # the buy box: Google Play, itch.io and/or downloads for a release
     if g.get("downloads"):
         btns = "".join(f'<a class="btn" href="{u}">{t}</a>' for t, u in g["downloads"]) + itch
         return f'<div class="buy"><div><h2>{g["title"]}</h2><p>{g["buy"]}</p></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">{play_badge(g)}{btns}</div></div>'
+    if g.get("itch"):   # (2026-11-29: Steel Chariot - on itch.io only, Early Access)
+        return f'<div class="buy"><div><h2>{g["title"]}</h2><p>{g["buy"]}</p></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">{itch}</div></div>'
     return f'<div class="buy"><div><h2>{g["title"]}</h2><p>{g.get("buy", "Coming soon to Steam and Google Play")}</p></div><span class="btn">Coming soon</span></div>'
 
 def game_page(key):
@@ -211,13 +217,13 @@ def home():
 <div class="feat-side"><h2><a href="{g['file']}" style="color:#fff">{g['title']}</a></h2><div class="thumbs4">{th}</div>
 <p class="muted" style="margin:0">{g['short']}</p><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="badge">{g.get('badge', 'Coming soon')}</span>{play_badge(g, 46)}</div>{tags(g['tags'][:5])}</div></div></div>"""
     # the hero is Steel Chariot (owner 2026-11-08: "Make steel chariot the main focus or featured"): its banner, linked to its page
-    body = f"""<a class="hero" href="steel-chariot.html" aria-label="Brimstone &amp; Buckshot: Steel Chariot - coming soon to Steam"><img src="assets/img/bb_hero.webp" alt="Brimstone &amp; Buckshot: Steel Chariot - coming soon to Steam" width="1920" height="560"></a>
+    body = f"""<a class="hero" href="steel-chariot.html" aria-label="Brimstone &amp; Buckshot: Steel Chariot - Early Access, out now on itch.io"><img src="assets/img/bb_hero.webp" alt="Brimstone &amp; Buckshot: Steel Chariot - Early Access, out now on itch.io" width="1920" height="560"></a>
 <main class="wrap">
 {sale_section()}<section class="section"><p class="h-label">Featured</p>
 <div id="feat" style="position:relative"><button class="arrow l" type="button" aria-label="Previous">&#8249;</button>{slides}<button class="arrow r" type="button" aria-label="Next">&#8250;</button></div>
 <div class="dots" id="featDots"></div></section>
 <section class="section"><p class="h-label">Our games &amp; projects</p><div class="caps">
-<a class="cap" href="steel-chariot.html"><img src="assets/img/bb_capsule.webp" alt="Brimstone &amp; Buckshot: Steel Chariot"><div class="ct">Brimstone &amp; Buckshot: Steel Chariot<span>Coming soon</span></div></a>
+<a class="cap" href="steel-chariot.html"><img src="assets/img/bb_capsule.webp" alt="Brimstone &amp; Buckshot: Steel Chariot"><div class="ct">Brimstone &amp; Buckshot: Steel Chariot<span>Early Access on itch.io</span></div></a>
 <a class="cap" href="neon-noon.html"><img src="assets/img/nn_capsule.webp" alt="Neon Noon"><div class="ct">Neon Noon<span>{"On sale on itch.io" if "nn" in SALE_KEYS else "On Google Play"}</span></div></a>
 <a class="cap" href="no-people-no-stories.html"><img src="assets/img/npns_capsule.webp" alt="No People, No Stories"><div class="ct">No People, No Stories<span>Free</span></div></a>
 <a class="cap" href="dead-mans-hand.html"><img src="assets/img/dmh_capsule.webp" alt="Neon Noon: Dead Man's Hand"><div class="ct">Neon Noon: Dead Man's Hand<span>{"On sale on itch.io" if "dmh" in SALE_KEYS else "On Google Play"}</span></div></a>
@@ -228,7 +234,7 @@ def home():
 <section class="section" id="community"><p class="h-label">Community</p><div class="buy" style="margin:0"><div><h2>Join the community</h2><p>News, development updates, trailers and a place to talk about the games. On X and YouTube: {X_HANDLE}</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="{DISCORD}" rel="noopener">Join the Discord</a><a class="btn" href="{X_URL}" rel="noopener">Follow on X</a><a class="btn" href="{YT_URL}" rel="noopener">Watch on YouTube</a><a class="btn" href="{ITCH}" rel="noopener">Find us on itch.io</a></div></div></section>
 <section class="section"><p class="h-label">About the studio</p><p style="max-width:68ch">Lux Cor Games is an American indie studio, and we're gamers first: we make the games we want to play, in whatever genre that takes us. More are on the way. <a href="about.html">More about us</a></p></section>
 </main>"""
-    page("index.html", "Lux Cor Games", "Games by Lux Cor Games: Brimstone & Buckshot: Steel Chariot, coming soon to Steam; Neon Noon and Neon Noon: Dead Man's Hand, on Google Play now and coming to Steam, and No People, No Stories, free now.", body, "home")
+    page("index.html", "Lux Cor Games", "Games by Lux Cor Games: Brimstone & Buckshot: Steel Chariot, in Early Access on itch.io; Neon Noon and Neon Noon: Dead Man's Hand, on Google Play now and coming to Steam, and No People, No Stories, free now.", body, "home")
 
 def tips():   # the "Support the studio" box (About page)
     btns = (f'<a class="btn" href="{KOFI}" rel="noopener">Tip on Ko-fi</a>' if KOFI else "") + (f'<a class="btn" href="{STRIPE_TIP}" rel="noopener">Card, Apple Pay or Google Pay</a>' if STRIPE_TIP and STRIPE_LIVE else "")
@@ -274,9 +280,9 @@ def support():
 <p>Stuck, found a bug, or have a question about one of our games? We read everything.</p>
 <div class="panel"><p style="margin:0">Questions, help, game feedback and ideas: <span class="mail">{SUPPORT}</span></p></div>
 <h2>Community</h2><p>Talk to us and other players on our <a href="{DISCORD}" rel="noopener">Discord server</a>, or follow <a href="{X_URL}" rel="noopener">{X_HANDLE}</a> on X for news. Trailers and videos are on our <a href="{YT_URL}" rel="noopener">YouTube channel</a>.</p>
-<h2>Reporting a bug from inside the game</h2><p>Every Lux Cor Games game has a "report a problem" button. It sends us a short note and a screenshot of where you are, so we can see exactly what went wrong. See our <a href="privacy.html">Privacy Policy</a> for what a report contains.</p>
+<h2>Reporting a bug from inside the game</h2><p>Neon Noon and Neon Noon: Dead Man\'s Hand have a "report a problem" button (for Steel Chariot, leave a comment on its itch.io page). It sends us a short note and a screenshot of where you are, so we can see exactly what went wrong. See our <a href="privacy.html">Privacy Policy</a> for what a report contains.</p>
 <h2>Deleting your data</h2><p>Our games don't create accounts or collect anything automatically. If you sent a bug report and want it deleted, email <span class="mail">{SUPPORT}</span> and we'll remove it.</p>
-<h2>Refunds</h2><p>Purchases and refunds are handled by the store you bought from (Google Play or Steam).</p></main>"""
+<h2>Refunds</h2><p>Purchases and refunds are handled by the store you bought from (Google Play, itch.io or Steam).</p></main>"""
     page("support.html", "Support · Lux Cor Games", "Help and contact for Lux Cor Games games.", body, "support")
 
 def privacy():
@@ -289,7 +295,7 @@ def privacy():
 <ul><li>the message you write, and your name or email only if you choose to add them;</li><li>a screenshot of the game screen at that moment;</li>
 <li>the game's version number and the type of device or operating system;</li><li>where you were in the game, such as the chapter and the last few lines of story shown.</li></ul>
 <p>Reports are sent securely (HTTPS) to a private Google spreadsheet that only we can read. We use them only to find and fix problems. We don't sell or share them, and we delete them when they're no longer needed or when you ask us to.</p>
-<h2>Store platforms</h2><p>Purchases are handled by the store you buy from, such as Google Play or Steam, under their own privacy policies. On Steam, achievements are recorded through Steam. We don't receive your payment details.</p>
+<h2>Store platforms</h2><p>Purchases are handled by the store you buy from, such as Google Play, itch.io or Steam, under their own privacy policies. On Steam, achievements are recorded through Steam. We don't receive your payment details.</p>
 <h2>Tips</h2><p>If you tip us on our website, the payment is handled by Ko-fi or Stripe under their own privacy policies. We receive the amount and whatever they pass on, such as your name, your email and any message you leave. We never see your card details. We use this only to thank you and keep our books, and we don't sell or share it.</p>
 {COUNTER_PRIVACY}<h2>Children</h2><p>Our games are made for adults and aren't directed at children under 13. We don't knowingly collect information from children.</p>
 <h2>Your choices</h2><p>To have a bug report you sent deleted, or to ask any question about privacy, email us at <span class="mail">{SUPPORT}</span>. We'll reply within 30 days.</p>
