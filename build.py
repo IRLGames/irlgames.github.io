@@ -30,7 +30,7 @@ SITE = "https://irlgames.github.io/"
 
 # share-card cache buster (owner 2026-11-15: "teh embed for Discord and stuff still say IRL games" - the og images were redrawn for
 # Lux Cor under the same names, and Discord / X keep the old picture per image URL): bump OG_V whenever a share image changes
-OG_V = "20261129"
+OG_V = "20261129b"
 
 SALE_KEYS = ("nn", "dmh") if SALE else ()   # (owner 2026-11-21: "Its not on the Store page" - the sale on the Store page itself and the games' buy boxes)
 SALE_TAG = '<span style="display:inline-block;background:#941D16;color:#fff;font-weight:700;font-size:.8em;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border:1px solid #BE9B58;border-radius:3px">On sale on itch.io</span>'
@@ -83,11 +83,7 @@ def page(name, title, desc, body, current, og="og_home.jpg"):
 """
     open(os.path.join(HERE, name), "w").write(html)
 
-BB_SHOTS = [("01_title", "Title screen"), ("02_holy", "Holy Fire on the highway at dusk"), ("05_coast", "The coast road at night"),
-            ("08_corn", "Corn country at night"), ("03_nitro", "Nitro on the highway at dawn"), ("06_strip", "The neon strip"),
-            ("07_bridge", "The causeway gates"), ("09_cows", "Cattle on the road"), ("10_farm", "Farm country at dawn"),
-            ("11_close", "The Interceptor, up close"), ("14_truck", "The Monster Truck in the scrapyard"),
-            ("13_lift", "Paint and flames on the lift"), ("12_marks", "Painted marks")]   # frames from the 4K sizzle reel (2026-11-09)
+BB_SHOTS = [("01_tanker", "A fuel tanker goes up on the Neon Night bridge"), ("02_fire", "The Monster Truck in the tanker fire"), ("03_holy", "Holy Fire on the highway at dusk"), ("04_brimstone", "The Brimstone Mile gives way"), ("05_rise", "A vampire rises from her circle"), ("06_vamp", "Vampires over the Hollow Path"), ("07_strip", "The neon strip"), ("08_cliffs", "Devil's Cliffs in the rain"), ("09_tankdozer", "The TankDozer on the ice road north"), ("10_synaxis", "The Synaxis at dawn"), ("11_cop", "The Cop Car in corn country"), ("12_buckshot", "Twin buckshot on the strip"), ("13_dozer_fire", "The TankDozer in the Brimstone fire")]   # frames from the 0.2.0 Early Access recordings (2026-11-29: "update the website steel chariot screenshots too")
 REL = "https://github.com/IRLGames/irlgames.github.io/releases/download/no-people-no-stories-v1.0.9/"   # the free game's downloads (a GitHub release on this repo)
 
 GAMES = {
